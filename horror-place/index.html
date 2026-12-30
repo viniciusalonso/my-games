@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Horror Place</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" hidden>
+    <div id="cross"></div>
+    <div id="slits" hidden></div>
+    <div id="prompt"><span></span></div>
+    <div id="msg" aria-live="polite"></div>
+    <div id="objective"></div>
+    <div id="status">
+      <div id="inv"></div>
+      <div class="bar"><span data-pt="LUZ">LIGHT</span><i id="bat"></i></div>
+      <div class="bar"><span data-pt="FÔLEGO">STAMINA</span><i id="sta"></i></div>
+    </div>
+    <canvas id="map" width="352" height="256" hidden></canvas>
+    <div id="note" hidden><h2></h2><p></p><small></small></div>
+  </div>
+
+  <div id="intro" hidden>
+    <div id="doc" hidden></div>
+    <p id="caption"><span></span><span></span></p>
+    <small data-pt="[Espaço] próxima   [Enter] pular abertura">[Space] next &nbsp; [Enter] skip intro</small>
+  </div>
+
+  <main id="menu">
+    <h1 id="title">HORROR PLACE</h1>
+    <p id="sub" data-pt="Você caça mitos em lugares abandonados. O desta noite é uma merendeira que ainda anda por esta escola.">You hunt myths in abandoned places. Tonight's is a lunch lady who still walks this school.</p>
+    <button id="play" data-pt="Entrar">Enter</button>
+    <button id="restart" data-pt="Recomeçar" hidden>Restart</button>
+    <dl id="keys">
+      <dt>WASD</dt><dd data-pt="andar">walk</dd>
+      <dt>Shift</dt><dd data-pt="correr (faz barulho)">run (makes noise)</dd>
+      <dt>C</dt><dd data-pt="agachar (quase sem som)">crouch (almost silent)</dd>
+      <dt>E</dt><dd data-pt="interagir, esconder-se">interact, hide</dd>
+      <dt>F</dt><dd data-pt="lanterna">flashlight</dd>
+      <dt>M</dt><dd data-pt="planta da escola">school map</dd>
+    </dl>
+    <div id="opts">
+      <label><span data-pt="Idioma">Language</span> <select id="lang"><option value="en" lang="en">English</option><option value="pt" lang="pt-BR">Português</option></select></label>
+      <label><span>Mouse</span> <input id="sens" type="range" min="0.3" max="2.5" step="0.1" value="1"></label>
+      <label><span>Volume</span> <input id="vol" type="range" min="0" max="1" step="0.05" value="0.8"></label>
+      <label><span data-pt="Brilho">Brightness</span> <input id="bri" type="range" min="0.6" max="2.4" step="0.1" value="1.2"></label>
+      <label><input id="calm" type="checkbox"> <span data-pt="Reduzir luzes piscando">Reduce flashing lights</span></label>
+      <label><input id="retro" type="checkbox"> <span data-pt="Visual PS1">PS1 look</span></label>
+    </div>
+    <p id="warn"><span data-pt="Contém sustos, sons altos repentinos e luzes piscando. Melhor com fones.">Contains jump scares, sudden loud sounds and flashing lights. Best with headphones.</span><br><span data-pt="A história menciona suicídio. Se você precisar conversar, o CVV atende de graça pelo 188, 24 horas por dia.">The story mentions suicide. If you need to talk to someone, findahelpline.com lists free, confidential helplines in your country.</span></p>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
